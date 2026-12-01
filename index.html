@@ -1,0 +1,584 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Tasks&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- iOS Home Screen Full-Screen Meta Tags --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="apple-mobile-web-app-title" content="Tasks" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="theme-color" content="#141218" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Material Design 3 (Beer CSS) + Google Fonts --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://cdn.jsdelivr.net/npm/beercss@3.7.10/dist/cdn/beer.min.css" rel="stylesheet" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script type="module" src="https://cdn.jsdelivr.net/npm/beercss@3.7.10/dist/cdn/beer.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--safe-top: env(safe-area-inset-top, 20px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--safe-bottom: env(safe-area-inset-bottom, 20px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Roboto', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-top: var(--safe-top);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: calc(92px + var(--safe-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--background);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header.app-bar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 20;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--outline-variant);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.priority-badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.p-1 { background: #b3261e; color: #ffffff; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.p-2 { background: #e8710a; color: #ffffff; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.p-3 { background: #1a73e8; color: #ffffff; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.p-4 { background: #5f6368; color: #ffffff; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.task-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.12s ease, opacity 0.15s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.task-card:active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(0.99);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.task-done {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.78;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.task-done .task-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: line-through;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag-pill {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 3px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--secondary-container);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--on-secondary-container);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-strip {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 16px 4px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-strip::-webkit-scrollbar { display: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fab-add {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>right: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bottom: calc(20px + var(--safe-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 30;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 12px rgba(0,0,0,0.28);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sync-dot {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sync-ok { background: #34a853; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sync-busy { background: #fbbc04; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sync-err { background: #ea4335; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>dialog.bottom-sheet {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 24px 24px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: calc(20px + var(--safe-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="dark"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Top App Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="app-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row middle-align"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="max"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h5 class="no-margin" style="font-weight:600;"&gt;Tasks&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="small-text opacity-75 row middle-align" style="gap:6px; margin-top:2px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="syncDot" class="sync-dot sync-ok"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="syncStatus"&gt;Ready&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="circle transparent" onclick="syncFromSheet()" title="Refresh from Google Sheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;i&gt;refresh&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="circle transparent" onclick="openSettings()" title="Connection Settings"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;i&gt;settings&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Active vs Completed Tabs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tabs min" style="margin-top:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a id="tabActive" class="active" onclick="switchView('active')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;i&gt;checklist&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;Active (&lt;span id="activeCount"&gt;0&lt;/span&gt;)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a id="tabCompleted" onclick="switchView('completed')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;i&gt;history&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;Completed (&lt;span id="completedCount"&gt;0&lt;/span&gt;)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tag &amp; Priority Filter Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="filterBar" class="filter-strip"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Main Task List --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="responsive" style="padding: 12px 16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="taskList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Material Floating Action Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="fab-add extended primary large" onclick="openTaskDialog()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;i&gt;add&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span&gt;New Task&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Add / Edit Task Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;dialog id="taskDialog" class="bottom"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h5 id="dialogHeading"&gt;New Task&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="hidden" id="editTaskId" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="field label border round" style="margin-top:14px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="taskTitleInput" placeholder=" " required /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;What needs to get done?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-top:14px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label class="small-text opacity-80" style="display:block; margin-bottom:6px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Importance (1 = Urgent/Top, 4 = Lowest)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav class="group connected" id="prioritySelector"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="border round-left" data-p="1" onclick="selectPriority(1)"&gt;1 · Urgent&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="border" data-p="2" onclick="selectPriority(2)"&gt;2 · High&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="border fill" data-p="3" onclick="selectPriority(3)"&gt;3 · Normal&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="border round-right" data-p="4" onclick="selectPriority(4)"&gt;4 · Low&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="field label border round" style="margin-top:16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="taskTagsInput" placeholder=" " /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;People or Places (comma-separated, e.g. Eli, Hardware Store)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="existingTagSuggestions" class="tag-row" style="margin-top:8px;"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="right-align" style="margin-top:20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="border" onclick="closeDialog('taskDialog')"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="primary" onclick="saveTask()"&gt;Save Task&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/dialog&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Google Sheet Connection Settings Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;dialog id="settingsDialog" class="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h5&gt;Google Sheet Connection&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="small-text opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Paste your deployed Google Apps Script Web App URL and secret passphrase. These stay stored locally on your device.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="field label border round" style="margin-top:14px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="url" id="apiUrlInput" placeholder=" " /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;Apps Script Web App URL (.../exec)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="field label border round" style="margin-top:14px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="password" id="apiTokenInput" placeholder=" " /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;Secret Passphrase&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="right-align" style="margin-top:20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="border" onclick="closeDialog('settingsDialog')"&gt;Close&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="primary" onclick="saveSettings()"&gt;Save &amp; Sync&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/dialog&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- App State ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let tasks = JSON.parse(localStorage.getItem("m3_tasks_cache") || "[]");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentView = "active"; // "active" | "completed"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let activeTagFilter = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let selectedPriority = 3;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Generate dynamic SVG Home Screen icon &amp; Manifest so iOS installs cleanly</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function setupPWA() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const svgIcon = `&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt;&lt;rect width="512" height="512" rx="112" fill="#6750A4"/&gt;&lt;path d="M210 342L126 258l29-29 55 55 147-147 29 29z" fill="#FFFFFF"/&gt;&lt;/svg&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const appleIcon = document.createElement("link");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appleIcon.rel = "apple-touch-icon";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appleIcon.href = iconUrl;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.head.appendChild(appleIcon);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const manifest = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>name: "Tasks",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>short_name: "Tasks",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>start_url: ".",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: "standalone",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background_color: "#141218",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>theme_color: "#6750A4",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/json" });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const manifestLink = document.createElement("link");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>manifestLink.rel = "manifest";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>manifestLink.href = URL.createObjectURL(manifestBlob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.head.appendChild(manifestLink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getConfig() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url: localStorage.getItem("m3_tasks_url") || "",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>token: localStorage.getItem("m3_tasks_token") || ""</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setSyncState(state, text) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const dot = document.getElementById("syncDot");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const label = document.getElementById("syncStatus");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dot.className = "sync-dot " + (state === "busy" ? "sync-busy" : state === "err" ? "sync-err" : "sync-ok");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>label.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveCache() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem("m3_tasks_cache", JSON.stringify(tasks));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- API Communication ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function syncFromSheet() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const { url, token } = getConfig();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!url || !token) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setSyncState("err", "Not connected — tap gear icon");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>setSyncState("busy", "Syncing with Google Sheet...");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!data.ok) throw new Error(data.error || "Sync failed");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tasks = data.tasks;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveCache();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setSyncState("ok", `Synced · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setSyncState("err", `Offline / Error: ${err.message}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function postToSheet(payload) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const { url, token } = getConfig();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!url || !token) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setSyncState("busy", "Saving to Sheet...");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const res = await fetch(url, {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>method: "POST",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>headers: { "Content-Type": "text/plain;charset=utf-8" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>body: JSON.stringify({ ...payload, token })</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!data.ok) throw new Error(data.error || "Save failed");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setSyncState("ok", `Saved · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setSyncState("err", `Sync error: ${err.message}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- UI Rendering ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchView(view) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentView = view;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("tabActive").classList.toggle("active", view === "active");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("tabCompleted").classList.toggle("active", view === "completed");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleTagFilter(tag) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeTagFilter = activeTagFilter === tag ? null : tag;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatTimestamp(isoString) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!isoString) return "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = new Date(isoString);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return d.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) +</p>
+<p class="p1"><span class="Apple-converted-space">             </span>" at " +</p>
+<p class="p1"><span class="Apple-converted-space">             </span>d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function render() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeTasks = tasks.filter(t =&gt; !t.completedAt);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const completedTasks = tasks.filter(t =&gt; Boolean(t.completedAt));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("activeCount").textContent = activeTasks.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("completedCount").textContent = completedTasks.length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Build unique tag filter pills from current view</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pool = currentView === "active" ? activeTasks : completedTasks;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tagSet = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pool.forEach(t =&gt; (t.tags || []).forEach(tag =&gt; tagSet.add(tag)));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const filterBar = document.getElementById("filterBar");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>filterBar.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (tagSet.size &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const allChip = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>allChip.className = `chip small ${activeTagFilter === null ? "fill" : ""}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>allChip.textContent = "All";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>allChip.onclick = () =&gt; { activeTagFilter = null; render(); };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>filterBar.appendChild(allChip);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Array.from(tagSet).sort().forEach(tag =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const chip = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>chip.className = `chip small ${activeTagFilter === tag ? "fill" : ""}`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>chip.textContent = tag;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>chip.onclick = () =&gt; toggleTagFilter(tag);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>filterBar.appendChild(chip);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Filter and sort</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let visible = pool.filter(t =&gt; !activeTagFilter || (t.tags || []).includes(activeTagFilter));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentView === "active") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Priority 1 first, then newest</p>
+<p class="p1"><span class="Apple-converted-space">        </span>visible.sort((a, b) =&gt; (a.priority - b.priority) || new Date(b.createdAt) - new Date(a.createdAt));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Most recently completed first</p>
+<p class="p1"><span class="Apple-converted-space">        </span>visible.sort((a, b) =&gt; new Date(b.completedAt) - new Date(a.completedAt));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const listEl = document.getElementById("taskList");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (visible.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>listEl.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="center-align" style="padding: 48px 16px; opacity: 0.65;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i class="extra"&gt;${currentView === "active" ? "task_alt" : "history"}&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;${currentView === "active" ? "No active tasks here." : "No completed tasks logged yet."}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>listEl.innerHTML = visible.map(t =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isDone = Boolean(t.completedAt);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tagsHtml = (t.tags || []).map(tag =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`&lt;span class="tag-pill" onclick="event.stopPropagation(); toggleTagFilter('${escapeHtml(tag)}')"&gt;${escapeHtml(tag)}&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">        </span>).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;article class="task-card surface-container ${isDone ? "task-done" : ""}" onclick="${isDone ? "" : `openTaskDialog('${t.id}')`}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="row top-align" style="gap: 12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="circle small ${isDone ? "fill primary" : "border"}"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onclick="event.stopPropagation(); toggleComplete('${t.id}')"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>title="${isDone ? "Move back to active" : "Mark complete"}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i&gt;${isDone ? "check" : ""}&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="max"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="row middle-align" style="gap: 8px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="priority-badge p-${t.priority}"&gt;${t.priority}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="task-title" style="font-size: 1.02rem; font-weight: 500; line-height: 1.35;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${escapeHtml(t.title)}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>${tagsHtml ? `&lt;div class="tag-row"&gt;${tagsHtml}&lt;/div&gt;` : ""}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="small-text opacity-70" style="margin-top: 8px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>${isDone</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>? `Completed ${formatTimestamp(t.completedAt)}`</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>: `Added ${formatTimestamp(t.createdAt)}`}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join("");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Task Actions ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectPriority(p) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedPriority = p;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll("#prioritySelector button").forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.toggle("fill", Number(btn.dataset.p) === p);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openTaskDialog(editId = "") {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("editTaskId").value = editId;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const existing = editId ? tasks.find(t =&gt; t.id === editId) : null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("dialogHeading").textContent = existing ? "Edit Task" : "New Task";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("taskTitleInput").value = existing ? existing.title : "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("taskTagsInput").value = existing ? (existing.tags || []).join(", ") : "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectPriority(existing ? existing.priority : 3);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Show quick-tap chips for previously used people/places</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const allTags = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tasks.forEach(t =&gt; (t.tags || []).forEach(tag =&gt; allTags.add(tag)));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sugEl = document.getElementById("existingTagSuggestions");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sugEl.innerHTML = Array.from(allTags).sort().map(tag =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`&lt;button type="button" class="chip small" onclick="appendTag('${escapeHtml(tag)}')"&gt;+ ${escapeHtml(tag)}&lt;/button&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">      </span>).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("taskDialog").showModal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; document.getElementById("taskTitleInput").focus(), 100);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function appendTag(tag) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const input = document.getElementById("taskTagsInput");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const current = input.value.split(",").map(s =&gt; s.trim()).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!current.includes(tag)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>current.push(tag);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.value = current.join(", ");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveTask() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const title = document.getElementById("taskTitleInput").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!title) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tags = document.getElementById("taskTagsInput").value</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.split(",")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(t =&gt; t.trim())</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(Boolean);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const editId = document.getElementById("editTaskId").value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (editId) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const task = tasks.find(t =&gt; t.id === editId);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (task) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>task.title = title;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>task.priority = selectedPriority;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>task.tags = tags;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveCache();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>closeDialog("taskDialog");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>postToSheet({ action: "update", id: editId, title, priority: selectedPriority, tags });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newTask = {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: crypto.randomUUID(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>priority: selectedPriority,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tags,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>createdAt: new Date().toISOString(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>completedAt: null</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tasks.unshift(newTask);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveCache();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>closeDialog("taskDialog");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>postToSheet({ action: "create", task: newTask });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleComplete(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const task = tasks.find(t =&gt; t.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!task) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!task.completedAt) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const now = new Date().toISOString();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>task.completedAt = now;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveCache();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>postToSheet({ action: "complete", id, completedAt: now });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>task.completedAt = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveCache();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>postToSheet({ action: "reopen", id });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Settings ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openSettings() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const { url, token } = getConfig();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("apiUrlInput").value = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("apiTokenInput").value = token;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("settingsDialog").showModal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveSettings() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem("m3_tasks_url", document.getElementById("apiUrlInput").value.trim());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem("m3_tasks_token", document.getElementById("apiTokenInput").value.trim());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>closeDialog("settingsDialog");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncFromSheet();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeDialog(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(id).close();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(str)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&amp;/g, "&amp;amp;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&lt;/g, "&amp;lt;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&gt;/g, "&amp;gt;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/"/g, "&amp;quot;");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Initial boot</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!getConfig().url) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openSettings();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncFromSheet();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>

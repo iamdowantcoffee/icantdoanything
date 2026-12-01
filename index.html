@@ -22,12 +22,17 @@
       --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
 
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Roboto', sans-serif;
       padding-top: var(--safe-top);
       padding-bottom: calc(92px + var(--safe-bottom));
       background-color: var(--background);
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
     header.app-bar {
@@ -119,11 +124,33 @@
     .sync-busy { background: #fbbc04; }
     .sync-err { background: #ea4335; }
 
-    dialog.bottom-sheet {
-      border-radius: 24px 24px 0 0;
-      padding-bottom: calc(20px + var(--safe-bottom));
-      max-width: 600px;
+    /* Constrain bottom dialog strictly to viewport width */
+    dialog.bottom {
       width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 20px 16px calc(20px + var(--safe-bottom)) 16px;
+      border-radius: 24px 24px 0 0;
+      overflow-x: hidden;
+    }
+
+    dialog.bottom .field {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* 2x2 grid so all 4 priorities fit cleanly on iPhone screens without swiping */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .priority-grid button {
+      margin: 0;
+      width: 100%;
+      justify-content: center;
     }
   </style>
 </head>
@@ -185,23 +212,26 @@
     </div>
 
     <div style="margin-top:14px;">
-      <label class="small-text opacity-80" style="display:block; margin-bottom:6px;">
+      <label class="small-text opacity-80" style="display:block; margin-bottom:8px;">
         Importance (1 = Urgent/Top, 4 = Lowest)
       </label>
-      <nav class="group connected" id="prioritySelector">
-        <button type="button" class="border round-left" data-p="1" onclick="selectPriority(1)">1 · Urgent</button>
-        <button type="button" class="border" data-p="2" onclick="selectPriority(2)">2 · High</button>
-        <button type="button" class="border fill" data-p="3" onclick="selectPriority(3)">3 · Normal</button>
-        <button type="button" class="border round-right" data-p="4" onclick="selectPriority(4)">4 · Low</button>
-      </nav>
+      <div class="priority-grid" id="prioritySelector">
+        <button type="button" class="border round" data-p="1" onclick="selectPriority(1)">1 · Urgent</button>
+        <button type="button" class="border round" data-p="2" onclick="selectPriority(2)">2 · High</button>
+        <button type="button" class="border round fill" data-p="3" onclick="selectPriority(3)">3 · Normal</button>
+        <button type="button" class="border round" data-p="4" onclick="selectPriority(4)">4 · Low</button>
+      </div>
     </div>
 
-    <div class="field label border round" style="margin-top:16px;">
+    <div class="field label border round" style="margin-top:16px; margin-bottom:4px;">
       <input type="text" id="taskTagsInput" placeholder=" " />
-      <label>People or Places (comma-separated, e.g. Eli, Hardware Store)</label>
+      <label>People or places</label>
+    </div>
+    <div class="small-text opacity-70" style="padding-left: 4px;">
+      Comma-separated (e.g. Eli, Hardware Store)
     </div>
 
-    <div id="existingTagSuggestions" class="tag-row" style="margin-top:8px;"></div>
+    <div id="existingTagSuggestions" class="tag-row" style="margin-top:10px;"></div>
 
     <nav class="right-align" style="margin-top:20px;">
       <button class="border" onclick="closeDialog('taskDialog')">Cancel</button>
@@ -218,7 +248,7 @@
 
     <div class="field label border round" style="margin-top:14px;">
       <input type="url" id="apiUrlInput" placeholder=" " />
-      <label>Apps Script Web App URL (.../exec)</label>
+      <label>Apps Script Web App URL</label>
     </div>
 
     <div class="field label border round" style="margin-top:14px;">
@@ -353,7 +383,6 @@
       document.getElementById("activeCount").textContent = activeTasks.length;
       document.getElementById("completedCount").textContent = completedTasks.length;
 
-      // Build unique tag filter pills from current view
       const pool = currentView === "active" ? activeTasks : completedTasks;
       const tagSet = new Set();
       pool.forEach(t => (t.tags || []).forEach(tag => tagSet.add(tag)));
@@ -376,14 +405,11 @@
         });
       }
 
-      // Filter and sort
       let visible = pool.filter(t => !activeTagFilter || (t.tags || []).includes(activeTagFilter));
 
       if (currentView === "active") {
-        // Priority 1 first, then newest
         visible.sort((a, b) => (a.priority - b.priority) || new Date(b.createdAt) - new Date(a.createdAt));
       } else {
-        // Most recently completed first
         visible.sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
       }
 
@@ -451,7 +477,6 @@
       document.getElementById("taskTagsInput").value = existing ? (existing.tags || []).join(", ") : "";
       selectPriority(existing ? existing.priority : 3);
 
-      // Show quick-tap chips for previously used people/places
       const allTags = new Set();
       tasks.forEach(t => (t.tags || []).forEach(tag => allTags.add(tag)));
       const sugEl = document.getElementById("existingTagSuggestions");

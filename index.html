@@ -48,12 +48,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .p-1 { background: #b3261e; color: #ffffff; }
@@ -64,6 +65,7 @@
     .task-card {
       border-radius: 16px;
       margin-bottom: 10px;
+      padding: 14px;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
@@ -78,6 +80,41 @@
     .task-done .task-title {
       text-decoration: line-through;
       opacity: 0.8;
+    }
+
+    .task-main-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .task-check-btn {
+      margin: 0 !important;
+      flex-shrink: 0;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-header-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .task-title {
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.35;
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
     }
 
     .tag-row {
@@ -96,14 +133,34 @@
       font-weight: 500;
     }
 
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px 4px 16px;
+    }
+
     .filter-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px 16px 4px 16px;
       scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
     }
     .filter-strip::-webkit-scrollbar { display: none; }
+
+    .sort-select {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-family: 'Roboto', sans-serif;
+      flex-shrink: 0;
+    }
 
     .fab-add {
       position: fixed;
@@ -124,7 +181,6 @@
     .sync-busy { background: #fbbc04; }
     .sync-err { background: #ea4335; }
 
-    /* Constrain bottom dialog strictly to viewport width */
     dialog.bottom {
       width: 100%;
       max-width: 100vw;
@@ -139,7 +195,6 @@
       max-width: 100%;
     }
 
-    /* 2x2 grid so all 4 priorities fit cleanly on iPhone screens without swiping */
     .priority-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -151,6 +206,25 @@
       margin: 0;
       width: 100%;
       justify-content: center;
+    }
+
+    .dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .dialog-actions-right {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
     }
   </style>
 </head>
@@ -187,8 +261,18 @@
     </div>
   </header>
 
-  <!-- Tag & Priority Filter Bar -->
-  <div id="filterBar" class="filter-strip"></div>
+  <!-- Tag Filter Chips + Sort Dropdown -->
+  <div class="toolbar-row">
+    <div id="filterBar" class="filter-strip"></div>
+    <select id="sortSelect" class="sort-select" aria-label="Sort tasks" onchange="changeSort(this.value)">
+      <option value="priority">Sort: Priority (1–4)</option>
+      <option value="name_asc">Sort: Name (A–Z)</option>
+      <option value="name_desc">Sort: Name (Z–A)</option>
+      <option value="created_desc">Sort: Newest Added</option>
+      <option value="created_asc">Sort: Oldest Added</option>
+      <option value="completed_desc">Sort: Recently Completed</option>
+    </select>
+  </div>
 
   <!-- Main Task List -->
   <main class="responsive" style="padding: 12px 16px;">
@@ -233,10 +317,16 @@
 
     <div id="existingTagSuggestions" class="tag-row" style="margin-top:10px;"></div>
 
-    <nav class="right-align" style="margin-top:20px;">
-      <button class="border" onclick="closeDialog('taskDialog')">Cancel</button>
-      <button class="primary" onclick="saveTask()">Save Task</button>
-    </nav>
+    <div class="dialog-actions">
+      <button type="button" id="deleteTaskBtn" class="btn-danger" style="display:none;" onclick="deleteCurrentTask()">
+        <i>delete</i>
+        <span>Delete</span>
+      </button>
+      <div class="dialog-actions-right">
+        <button type="button" class="border" onclick="closeDialog('taskDialog')">Cancel</button>
+        <button type="button" class="primary" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
   </dialog>
 
   <!-- Google Sheet Connection Settings Modal -->
@@ -268,6 +358,7 @@
     let currentView = "active"; // "active" | "completed"
     let activeTagFilter = null;
     let selectedPriority = 3;
+    let sortMode = localStorage.getItem("m3_tasks_sort") || "priority";
 
     // Generate dynamic SVG Home Screen icon & Manifest so iOS installs cleanly
     (function setupPWA() {
@@ -358,8 +449,22 @@
     // --- UI Rendering ---
     function switchView(view) {
       currentView = view;
+      activeTagFilter = null;
       document.getElementById("tabActive").classList.toggle("active", view === "active");
       document.getElementById("tabCompleted").classList.toggle("active", view === "completed");
+
+      if (view === "completed" && sortMode === "priority") {
+        sortMode = "completed_desc";
+      } else if (view === "active" && sortMode === "completed_desc") {
+        sortMode = "priority";
+      }
+      document.getElementById("sortSelect").value = sortMode;
+      render();
+    }
+
+    function changeSort(mode) {
+      sortMode = mode;
+      localStorage.setItem("m3_tasks_sort", mode);
       render();
     }
 
@@ -376,12 +481,31 @@
              d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     }
 
+    function compareTasks(a, b) {
+      switch (sortMode) {
+        case "name_asc":
+          return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+        case "name_desc":
+          return b.title.localeCompare(a.title, undefined, { sensitivity: "base" });
+        case "created_desc":
+          return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+        case "created_asc":
+          return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+        case "completed_desc":
+          return new Date(b.completedAt || 0) - new Date(a.completedAt || 0);
+        case "priority":
+        default:
+          return (a.priority - b.priority) || (new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      }
+    }
+
     function render() {
       const activeTasks = tasks.filter(t => !t.completedAt);
       const completedTasks = tasks.filter(t => Boolean(t.completedAt));
 
       document.getElementById("activeCount").textContent = activeTasks.length;
       document.getElementById("completedCount").textContent = completedTasks.length;
+      document.getElementById("sortSelect").value = sortMode;
 
       const pool = currentView === "active" ? activeTasks : completedTasks;
       const tagSet = new Set();
@@ -405,13 +529,9 @@
         });
       }
 
-      let visible = pool.filter(t => !activeTagFilter || (t.tags || []).includes(activeTagFilter));
-
-      if (currentView === "active") {
-        visible.sort((a, b) => (a.priority - b.priority) || new Date(b.createdAt) - new Date(a.createdAt));
-      } else {
-        visible.sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
-      }
+      const visible = pool
+        .filter(t => !activeTagFilter || (t.tags || []).includes(activeTagFilter))
+        .sort(compareTasks);
 
       const listEl = document.getElementById("taskList");
       if (visible.length === 0) {
@@ -431,19 +551,17 @@
 
         return `
           <article class="task-card surface-container ${isDone ? "task-done" : ""}" onclick="${isDone ? "" : `openTaskDialog('${t.id}')`}">
-            <div class="row top-align" style="gap: 12px;">
-              <button class="circle small ${isDone ? "fill primary" : "border"}"
+            <div class="task-main-row">
+              <button class="circle small task-check-btn ${isDone ? "fill primary" : "border"}"
                       onclick="event.stopPropagation(); toggleComplete('${t.id}')"
                       title="${isDone ? "Move back to active" : "Mark complete"}">
                 <i>${isDone ? "check" : ""}</i>
               </button>
 
-              <div class="max">
-                <div class="row middle-align" style="gap: 8px;">
+              <div class="task-body">
+                <div class="task-header-line">
                   <span class="priority-badge p-${t.priority}">${t.priority}</span>
-                  <div class="task-title" style="font-size: 1.02rem; font-weight: 500; line-height: 1.35;">
-                    ${escapeHtml(t.title)}
-                  </div>
+                  <div class="task-title">${escapeHtml(t.title)}</div>
                 </div>
 
                 ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ""}
@@ -473,6 +591,7 @@
       const existing = editId ? tasks.find(t => t.id === editId) : null;
 
       document.getElementById("dialogHeading").textContent = existing ? "Edit Task" : "New Task";
+      document.getElementById("deleteTaskBtn").style.display = existing ? "inline-flex" : "none";
       document.getElementById("taskTitleInput").value = existing ? existing.title : "";
       document.getElementById("taskTagsInput").value = existing ? (existing.tags || []).join(", ") : "";
       selectPriority(existing ? existing.priority : 3);
@@ -534,6 +653,16 @@
         closeDialog("taskDialog");
         postToSheet({ action: "create", task: newTask });
       }
+    }
+
+    function deleteCurrentTask() {
+      const editId = document.getElementById("editTaskId").value;
+      if (!editId) return;
+      tasks = tasks.filter(t => t.id !== editId);
+      saveCache();
+      render();
+      closeDialog("taskDialog");
+      postToSheet({ action: "delete", id: editId });
     }
 
     function toggleComplete(id) {
